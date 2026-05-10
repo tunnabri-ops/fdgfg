@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" name="viewport"/>
+  <title>SubGallery BD Admin Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link as="image" href="https://i.postimg.cc/ZqsVzjBp/Picsart-26-05-08-01-35-20-373.png" rel="preload"/>
+  <link href="tailwind-utilities.css" rel="stylesheet"/>
+  <link href="style.css" rel="stylesheet"/>
+</head>
+<body class="flex justify-center w-full text-[#333]">
+  <div id="app-wrapper">
+    <main class="flex-1 overflow-y-auto overflow-x-hidden bg-gray-50 relative" id="app-content"></main>
+    <div class="absolute top-5 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 pointer-events-none w-full px-4 md:max-w-sm items-center" id="toast-container"></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+  <script src="admin-script.js"></script>
+  <script src="admin-boot.js"></script>
+  <script src="admin-final-firebase-link.js"></script>
+  <script type="module" src="firebase-admin.js"></script>
+</body>
+</html>

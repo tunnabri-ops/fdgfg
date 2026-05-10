@@ -1,0 +1,69 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isOwnerByUid(uid) { return signedIn() && uid == request.auth.uid; }
+    function isOwnerEmail(email) {
+      return signedIn()
+        && request.auth.token.email != null
+        && email is string
+        && request.auth.token.email.lower() == email.lower();
+    }
+    function noSecrets() {
+      return !('password' in request.resource.data)
+        && !('pass' in request.resource.data)
+        && !('adminPassword' in request.resource.data)
+        && !('admins' in request.resource.data)
+        && !('secret' in request.resource.data)
+        && !('token' in request.resource.data);
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if false; // Admin panel/server/admin-claim account should handle writes.
+    }
+
+    match /site/{docId} {
+      allow read: if docId == 'state';
+      allow write: if false; // Admin panel/server/admin-claim account should handle writes.
+    }
+
+    // User document IDs are now UID-based where Firebase Auth UID exists.
+    match /customers/{customerId} {
+      allow read: if signedIn(); // For stronger security, restrict this to admin custom claim + own UID only.
+      allow create, update: if signedIn()
+        && noSecrets()
+        && (
+          customerId == request.auth.uid
+          || isOwnerByUid(request.resource.data.uid)
+          || isOwnerEmail(request.resource.data.email)
+        );
+      allow delete: if false;
+    }
+
+    match /orders/{orderId} {
+      allow create: if noSecrets()
+        && (
+          !signedIn() // keep guest checkout working if your site allows guest orders
+          || isOwnerByUid(request.resource.data.ownerUid)
+          || isOwnerEmail(request.resource.data.userEmail)
+          || isOwnerEmail(request.resource.data.email)
+        );
+      allow read: if signedIn()
+        && (
+          isOwnerByUid(resource.data.ownerUid)
+          || isOwnerEmail(resource.data.userEmail)
+          || isOwnerEmail(resource.data.email)
+        );
+      allow update, delete: if false;
+    }
+
+    match /carts/{cartId} {
+      allow read, write: if signedIn() && cartId == request.auth.uid && noSecrets();
+    }
+
+    match /clientData/{clientId} {
+      allow read, write: if signedIn() && clientId == request.auth.uid && noSecrets();
+    }
+  }
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/>
+<meta content="#9b2cfa" name="theme-color"/>
+<meta content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" name="viewport"/>
+<title>SubGallery BD</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+
+
+<link as="image" href="https://i.postimg.cc/ZqsVzjBp/Picsart-26-05-08-01-35-20-373.png" rel="preload"/><link as="image" href="https://i.postimg.cc/wB40YFyh/Picsart-26-05-08-01-34-12-345.png" rel="preload"/><link href="tailwind-utilities.css" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/></head>
+<body class="flex justify-center w-full text-[#333]">
+<div id="app-wrapper">
+<header class="flex-shrink-0 z-40 bg-white border-b border-gray-100 shadow-sm relative" id="main-header">
+<div class="flex justify-between items-center px-3 md:px-8 py-3 gap-3 md:gap-5">
+<button aria-label="Home" class="shrink-0" onclick="navigate('home')"><img alt="SubGallery BD" class="h-14 md:h-20 object-contain" src="https://i.postimg.cc/ZqsVzjBp/Picsart-26-05-08-01-35-20-373.png"/></button>
+<div class="flex-1 min-w-0" id="search-container">
+<div class="relative flex items-center w-full md:max-w-2xl md:mx-auto">
+<input class="w-full border border-gray-300 rounded-full py-2.5 pl-4 pr-11 text-sm md:text-base outline-none focus:border-primary bg-white" id="main-search-input" oninput="handleSearch(this.value)" placeholder="Search for products"/>
+<button aria-label="Search" class="absolute right-1.5 w-8 h-8 md:w-9 md:h-9 bg-primary rounded-full text-white flex items-center justify-center"><i class="fas fa-search text-xs"></i></button>
+</div>
+</div>
+<button aria-label="Menu" class="text-gray-700 text-2xl shrink-0 bg-gray-50 border border-gray-100 w-11 h-11 md:w-12 md:h-12 rounded-full flex items-center justify-center" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto overflow-x-hidden bg-gray-50 relative" id="app-content"></main>
+<nav class="md:hidden flex-shrink-0 w-full bg-white border-t border-gray-200 flex justify-around items-center h-16 z-40 text-[10px] font-medium shadow-[0_-2px_10px_rgba(0,0,0,.03)] relative" id="bottom-nav"><button class="nav-item active flex flex-col items-center gap-1 w-1/4" data-nav="home" onclick="navigate('home')"><i class="fas fa-home text-xl"></i><span>Home</span></button><button class="nav-item flex flex-col items-center gap-1 w-1/4" data-nav="shop" onclick="navigate('shop')"><i class="fas fa-store text-xl"></i><span>Shop</span></button><button class="nav-item flex flex-col items-center gap-1 w-1/4 relative" data-nav="cart" onclick="navigate('cart')"><i class="fas fa-shopping-bag text-xl"></i><span class="cart-badge absolute -top-1 right-2 bg-red-500 text-white text-[8px] px-1.5 rounded-full">0</span><span>Cart</span></button><button class="nav-item flex flex-col items-center gap-1 w-1/4" data-nav="auth" onclick="navigate('auth')"><i class="fas fa-user-circle text-xl"></i><span>Profile</span></button></nav>
+<div class="absolute top-5 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 pointer-events-none w-full px-4 md:max-w-sm items-center" id="toast-container"></div>
+<div class="absolute bottom-20 md:bottom-8 right-4 md:right-8 z-50 flex flex-col items-end gap-3 pointer-events-none" id="help-widget-container"><div class="flex flex-col-reverse items-center gap-3 mb-2 pointer-events-auto" id="help-menu"></div><button class="w-14 h-14 md:w-16 md:h-16 bg-primary text-white rounded-full flex items-center justify-center shadow-2xl relative z-10 pointer-events-auto" onclick="toggleHelpMenu()"><i class="fas fa-headset text-2xl md:text-3xl" id="help-btn-icon"></i></button></div>
+<div class="absolute inset-0 bg-black/50 z-[55] hidden" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+<aside class="absolute top-0 right-0 h-full w-[80%] max-w-[320px] bg-white z-[60] transition-transform duration-300 translate-x-full flex flex-col shadow-2xl" id="sidebar"><div class="flex border-b border-gray-200"><button class="flex-1 py-4 text-sm font-bold text-primary border-b-2 border-primary" id="tab-btn-cat" onclick="switchSidebarTab('categories')">CATEGORIES</button><button class="flex-1 py-4 text-sm font-bold text-gray-500 border-b-2 border-transparent" id="tab-btn-menu" onclick="switchSidebarTab('menu')">MENU</button><button class="px-4 bg-gray-50 text-gray-600 border-l" onclick="toggleSidebar()"><i class="fas fa-times text-lg"></i></button></div><div class="overflow-y-auto flex-1 p-4 space-y-1" id="sidebar-categories"></div><div class="overflow-y-auto flex-1 p-4 space-y-2 hidden" id="sidebar-menu"><button class="w-full flex items-center gap-4 text-gray-700 font-medium p-3 hover:bg-gray-50 rounded-lg" onclick="navigate('home');toggleSidebar()"><i class="fas fa-home text-primary w-5"></i>Home</button><button class="w-full flex items-center gap-4 text-gray-700 font-medium p-3 hover:bg-gray-50 rounded-lg" onclick="navigate('shop');toggleSidebar()"><i class="fas fa-store text-primary w-5"></i>Shop</button><button class="w-full flex items-center gap-4 text-gray-700 font-medium p-3 hover:bg-gray-50 rounded-lg" onclick="navigate('auth');toggleSidebar()"><i class="fas fa-user-circle text-primary w-5"></i>Login / Profile</button></div></aside>
+</div>
+
+<script>window.SG_PANEL_TYPE="user";window.SG_IMGBB_KEY="f1e636f7ae2eca76e4cc3df57c10ee5e";</script><!-- Customer panel scripts --><script src="user-script.js"></script><script type="module" src="firebase-user.js"></script></body>
+</html>
